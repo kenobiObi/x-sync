@@ -1,4 +1,4 @@
-# RemoteLink - Linux side
+# x-sync - Linux side
 
 Control your Linux computer (Fedora, Debian, Ubuntu; GNOME / KDE; X11 / Wayland) from your
 Android phone: real-time clipboard sync, mouse/keyboard/media control, power control.
@@ -7,19 +7,19 @@ Android phone: real-time clipboard sync, mouse/keyboard/media control, power con
 
 ```bash
 ./install.sh            # builds from source, installs, starts the service
-remotelink pair         # shows a QR code + 6-digit code
+xsync pair         # shows a QR code + 6-digit code
 ```
 
 Packages: `cargo install cargo-deb && cargo deb` (Debian/Ubuntu),
 `cargo install cargo-generate-rpm && cargo build --release && cargo generate-rpm` (Fedora).
-After a package install run `systemctl --user enable --now remotelink`.
+After a package install run `systemctl --user enable --now xsync`.
 
-If `remotelink status` reports `uinput NOT accessible`, log out and log in again
+If `xsync status` reports `uinput NOT accessible`, log out and log in again
 (the udev rule grants /dev/uinput to the active session user).
 
 ## Graphical panel
 
-`remotelink gui` (or the "RemoteLink" entry of the applications menu) opens the control panel:
+`xsync gui` (or the "x-sync" entry of the applications menu) opens the control panel:
 Dashboard (start/stop/restart, autostart, features, fingerprint), Pair a phone (QR code,
 manual code, countdown), Phones (revoke), Settings (saved to config.toml, restarts the
 service), Logs (service journal). The terminal commands below keep working unchanged.
@@ -29,16 +29,16 @@ Headless build without GUI: `cargo build --release --no-default-features`.
 
 | Command | Role |
 |---|---|
-| `remotelink daemon` | Server (started by the systemd user unit) |
-| `remotelink pair` | New phone: QR code + code (5 min, single use, 5 attempts) |
-| `remotelink devices` | Trusted phones |
-| `remotelink revoke <id\|name>` | Remove a phone (disconnected within 5 s) |
-| `remotelink status` | Daemon, addresses, fingerprint, uinput access |
-| `remotelink keys` | Key names accepted by the protocol |
-| `remotelink gui` | Graphical control panel |
+| `xsync daemon` | Server (started by the systemd user unit) |
+| `xsync pair` | New phone: QR code + code (5 min, single use, 5 attempts) |
+| `xsync devices` | Trusted phones |
+| `xsync revoke <id\|name>` | Remove a phone (disconnected within 5 s) |
+| `xsync status` | Daemon, addresses, fingerprint, uinput access |
+| `xsync keys` | Key names accepted by the protocol |
+| `xsync gui` | Graphical control panel |
 
-Config: `~/.config/remotelink/config.toml` (port, feature toggles, notifications).
-Logs: `journalctl --user -u remotelink -f`.
+Config: `~/.config/xsync/config.toml` (port, feature toggles, notifications).
+Logs: `journalctl --user -u xsync -f`.
 
 ## Security
 
@@ -49,8 +49,8 @@ Logs: `journalctl --user -u remotelink -f`.
 
 ## Protocol v1 (for the Android app)
 
-- Discovery: mDNS `_remotelink._tcp.local.` (TXT: `id`, `fp`, `name`, `v`), or the QR code.
-- QR content (JSON): `{"app":"remotelink","v":1,"name","id","hosts":[ips],"port","fp","code"}`.
+- Discovery: mDNS `_xsync._tcp.local.` (TXT: `id`, `fp`, `name`, `v`), or the QR code.
+- QR content (JSON): `{"app":"xsync","v":1,"name","id","hosts":[ips],"port","fp","code"}`.
 - Connect to `wss://<host>:<port>`, accept **only** the certificate whose SHA-256 equals `fp`.
 - One JSON object per text frame. Server sends `hello` first.
 - Authenticate with `{"type":"pair","code","device_id","device_name"}` (first time, answer

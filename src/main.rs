@@ -1,6 +1,6 @@
-//! RemoteLink - Linux side.
+//! x-sync - Linux side.
 //!
-//! `remotelink daemon` runs the server (started by the systemd user unit),
+//! `xsync daemon` runs the server (started by the systemd user unit),
 //! the other subcommands manage pairing and trusted phones.
 
 mod clipboard;
@@ -26,7 +26,7 @@ use std::time::Duration;
 use ui::{BEIGE, GREEN, NIGHT, RED, TEAL, WHITE};
 
 #[derive(Parser)]
-#[command(name = "remotelink", version, about = "Control this computer from your Android phone")]
+#[command(name = "xsync", version, about = "Control this computer from your Android phone")]
 struct Cli {
     #[command(subcommand)]
     command: Command,
@@ -34,7 +34,7 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
-    /// Run the server (normally started by `systemctl --user start remotelink`)
+    /// Run the server (normally started by `systemctl --user start xsync`)
     Daemon,
     /// Show a QR code and a 6-digit code to pair a new phone (valid 5 minutes)
     Pair,
@@ -71,7 +71,7 @@ pub(crate) fn pairing_json(
     code: &str,
 ) -> Result<String> {
     let payload = PairingPayload {
-        app: "remotelink",
+        app: "xsync",
         v: PROTOCOL_VERSION,
         name: &config.device_name,
         id: &identity.server_id,
@@ -130,10 +130,10 @@ fn cmd_pair(paths: &Paths) -> Result<()> {
 
     ui::banner();
     if !daemon_running(config.port) {
-        ui::warn("The daemon is not running: systemctl --user enable --now remotelink");
+        ui::warn("The daemon is not running: systemctl --user enable --now xsync");
         println!();
     }
-    println!("{}", ui::fg("Scan this QR code with the RemoteLink app:", WHITE));
+    println!("{}", ui::fg("Scan this QR code with the x-sync app:", WHITE));
     println!();
     print!("{}", ui::render_qr(&json)?);
     println!();
@@ -164,7 +164,7 @@ fn cmd_devices(paths: &Paths) -> Result<()> {
     let store = DeviceStore::load(paths)?;
     ui::banner();
     if store.devices.is_empty() {
-        println!("{}", ui::fg("No trusted phone. Run 'remotelink pair'.", BEIGE));
+        println!("{}", ui::fg("No trusted phone. Run 'xsync pair'.", BEIGE));
         return Ok(());
     }
     for device in &store.devices {
@@ -225,7 +225,7 @@ fn main() -> Result<()> {
             tracing_subscriber::fmt()
                 .with_env_filter(
                     tracing_subscriber::EnvFilter::try_from_default_env()
-                        .unwrap_or_else(|_| "remotelink=info".into()),
+                        .unwrap_or_else(|_| "xsync=info".into()),
                 )
                 .with_target(false)
                 .init();

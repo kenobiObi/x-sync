@@ -1,11 +1,11 @@
 [Desktop Entry]
 Type=Application
-Name=RemoteLink
+Name=x-sync
 GenericName=Phone remote control
 Comment=Control this computer from your Android phone
-Exec=remotelink gui
-Icon=remotelink
+Exec=xsync gui
+Icon=xsync
 Terminal=false
 Categories=Utility;Network;RemoteAccess;
 Keywords=remote;android;phone;clipboard;
-StartupWMClass=remotelink
+StartupWMClass=xsync

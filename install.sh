@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# RemoteLink installer for Fedora, Debian and Ubuntu (builds from source).
+# x-sync installer for Fedora, Debian and Ubuntu (builds from source).
 # Usage: ./install.sh        (run as your normal user, sudo is requested when needed)
 set -euo pipefail
 
@@ -36,26 +36,26 @@ if [ "$need_rust" -eq 1 ]; then
     . "$HOME/.cargo/env"
 fi
 
-echo "==> Building RemoteLink"
+echo "==> Building x-sync"
 cargo build --release
 
 echo "==> Installing files"
-sudo install -Dm755 target/release/remotelink /usr/local/bin/remotelink
-sudo install -Dm644 packaging/60-remotelink-uinput.rules /etc/udev/rules.d/60-remotelink-uinput.rules
-sudo install -Dm644 packaging/remotelink-uinput.conf /etc/modules-load.d/remotelink-uinput.conf
-sudo install -Dm644 packaging/remotelink.desktop /usr/local/share/applications/remotelink.desktop
-sudo install -Dm644 packaging/remotelink.svg /usr/local/share/icons/hicolor/scalable/apps/remotelink.svg
+sudo install -Dm755 target/release/xsync /usr/local/bin/xsync
+sudo install -Dm644 packaging/60-xsync-uinput.rules /etc/udev/rules.d/60-xsync-uinput.rules
+sudo install -Dm644 packaging/xsync-uinput.conf /etc/modules-load.d/xsync-uinput.conf
+sudo install -Dm644 packaging/xsync.desktop /usr/local/share/applications/xsync.desktop
+sudo install -Dm644 packaging/xsync.svg /usr/local/share/icons/hicolor/scalable/apps/xsync.svg
 sudo sh packaging/post-install-common.sh
 if command -v update-desktop-database >/dev/null 2>&1; then sudo update-desktop-database /usr/local/share/applications 2>/dev/null || true; fi
 
 mkdir -p "$HOME/.config/systemd/user"
-sed 's|^ExecStart=.*|ExecStart=/usr/local/bin/remotelink daemon|' packaging/remotelink.service \
-    > "$HOME/.config/systemd/user/remotelink.service"
+sed 's|^ExecStart=.*|ExecStart=/usr/local/bin/xsync daemon|' packaging/xsync.service \
+    > "$HOME/.config/systemd/user/xsync.service"
 systemctl --user daemon-reload
-systemctl --user enable --now remotelink.service
+systemctl --user enable --now xsync.service
 
 echo
-echo "RemoteLink is running. Next steps:"
-echo "  1. If 'remotelink status' says uinput is NOT accessible, log out and log in again."
-echo "  2. Open \"RemoteLink\" from your applications menu (or run: remotelink gui)"
-echo "     and use the \"Pair a phone\" page, or run: remotelink pair in a terminal"
+echo "x-sync is running. Next steps:"
+echo "  1. If 'xsync status' says uinput is NOT accessible, log out and log in again."
+echo "  2. Open \"x-sync\" from your applications menu (or run: xsync gui)"
+echo "     and use the \"Pair a phone\" page, or run: xsync pair in a terminal"

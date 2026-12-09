@@ -19,5 +19,5 @@ if command -v ufw >/dev/null 2>&1 && ufw status 2>/dev/null | grep -q "Status: a
     ufw allow ${PORT}/tcp >/dev/null 2>&1 || true
     ufw allow 5353/udp >/dev/null 2>&1 || true
 fi
-echo "RemoteLink installed. As your normal user run: systemctl --user enable --now remotelink && remotelink pair"
+echo "x-sync installed. As your normal user run: systemctl --user enable --now xsync && xsync pair"
 exit 0

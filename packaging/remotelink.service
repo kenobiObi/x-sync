@@ -1,13 +1,13 @@
 [Unit]
-Description=RemoteLink - control this computer from your Android phone
-Documentation=file:///usr/share/doc/remotelink/README.md
+Description=x-sync - control this computer from your Android phone
+Documentation=file:///usr/share/doc/xsync/README.md
 PartOf=graphical-session.target
 After=graphical-session.target
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/remotelink daemon
-Environment=RUST_LOG=remotelink=info
+ExecStart=/usr/bin/xsync daemon
+Environment=RUST_LOG=xsync=info
 Restart=on-failure
 RestartSec=3
 

@@ -1,21 +1,21 @@
 [package]
-name = "remotelink"
+name = "xsync"
 version = "1.1.0"
 edition = "2021"
 rust-version = "1.80"
 resolver = "3"
-description = "RemoteLink - control your Linux PC from your Android phone (clipboard sync, cursor, keyboard, media, power)"
+description = "x-sync - control your Linux PC from your Android phone (clipboard sync, cursor, keyboard, media, power)"
 license = "MIT"
 authors = ["kenobi"]
 readme = "README.md"
 
 [[bin]]
-name = "remotelink"
+name = "xsync"
 path = "src/main.rs"
 
 [features]
 default = ["gui"]
-# Graphical control panel (`remotelink gui`). Disable with --no-default-features for headless servers.
+# Graphical control panel (`xsync gui`). Disable with --no-default-features for headless servers.
 gui = ["dep:eframe"]
 
 [dependencies]
@@ -59,25 +59,25 @@ priority = "optional"
 depends = "$auto, systemd"
 maintainer-scripts = "packaging/debian/"
 assets = [
-    ["target/release/remotelink", "usr/bin/", "755"],
-    ["packaging/remotelink.service", "usr/lib/systemd/user/", "644"],
-    ["packaging/60-remotelink-uinput.rules", "usr/lib/udev/rules.d/", "644"],
-    ["packaging/remotelink-uinput.conf", "usr/lib/modules-load.d/", "644"],
-    ["packaging/remotelink.desktop", "usr/share/applications/", "644"],
-    ["packaging/remotelink.svg", "usr/share/icons/hicolor/scalable/apps/", "644"],
-    ["README.md", "usr/share/doc/remotelink/README.md", "644"],
+    ["target/release/xsync", "usr/bin/", "755"],
+    ["packaging/xsync.service", "usr/lib/systemd/user/", "644"],
+    ["packaging/60-xsync-uinput.rules", "usr/lib/udev/rules.d/", "644"],
+    ["packaging/xsync-uinput.conf", "usr/lib/modules-load.d/", "644"],
+    ["packaging/xsync.desktop", "usr/share/applications/", "644"],
+    ["packaging/xsync.svg", "usr/share/icons/hicolor/scalable/apps/", "644"],
+    ["README.md", "usr/share/doc/xsync/README.md", "644"],
 ]
 
 # ---------- Fedora package (cargo install cargo-generate-rpm && cargo build --release && cargo generate-rpm) ----------
 [package.metadata.generate-rpm]
 assets = [
-    { source = "target/release/remotelink", dest = "/usr/bin/remotelink", mode = "755" },
-    { source = "packaging/remotelink.service", dest = "/usr/lib/systemd/user/remotelink.service", mode = "644" },
-    { source = "packaging/60-remotelink-uinput.rules", dest = "/usr/lib/udev/rules.d/60-remotelink-uinput.rules", mode = "644" },
-    { source = "packaging/remotelink-uinput.conf", dest = "/usr/lib/modules-load.d/remotelink-uinput.conf", mode = "644" },
-    { source = "packaging/remotelink.desktop", dest = "/usr/share/applications/remotelink.desktop", mode = "644" },
-    { source = "packaging/remotelink.svg", dest = "/usr/share/icons/hicolor/scalable/apps/remotelink.svg", mode = "644" },
-    { source = "README.md", dest = "/usr/share/doc/remotelink/README.md", mode = "644", doc = true },
+    { source = "target/release/xsync", dest = "/usr/bin/xsync", mode = "755" },
+    { source = "packaging/xsync.service", dest = "/usr/lib/systemd/user/xsync.service", mode = "644" },
+    { source = "packaging/60-xsync-uinput.rules", dest = "/usr/lib/udev/rules.d/60-xsync-uinput.rules", mode = "644" },
+    { source = "packaging/xsync-uinput.conf", dest = "/usr/lib/modules-load.d/xsync-uinput.conf", mode = "644" },
+    { source = "packaging/xsync.desktop", dest = "/usr/share/applications/xsync.desktop", mode = "644" },
+    { source = "packaging/xsync.svg", dest = "/usr/share/icons/hicolor/scalable/apps/xsync.svg", mode = "644" },
+    { source = "README.md", dest = "/usr/share/doc/xsync/README.md", mode = "644", doc = true },
 ]
 post_install_script = "packaging/rpm/postinstall.sh"
 post_uninstall_script = "packaging/rpm/postuninstall.sh"

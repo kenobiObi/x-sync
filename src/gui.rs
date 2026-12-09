@@ -1,4 +1,4 @@
-//! Graphical control panel (egui) using the RemoteLink palette.
+//! Graphical control panel (egui) using the x-sync palette.
 //!
 //! The GUI never talks to the daemon directly: it reads/writes the same files as the CLI
 //! (config, trusted devices, pairing session) and drives the daemon through systemd.
@@ -15,7 +15,7 @@ use std::process::Command;
 use std::sync::mpsc::{self, Receiver, Sender};
 use std::time::{Duration, Instant};
 
-const SERVICE: &str = "remotelink.service";
+const SERVICE: &str = "x-sync.service";
 
 fn col((r, g, b): (u8, u8, u8)) -> Color32 {
     Color32::from_rgb(r, g, b)
@@ -134,14 +134,14 @@ pub struct App {
 pub fn run(paths: Paths) -> Result<()> {
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
-            .with_title("RemoteLink")
-            .with_app_id("remotelink")
+            .with_title("x-sync")
+            .with_app_id("x-sync")
             .with_inner_size([980.0, 660.0])
             .with_min_inner_size([780.0, 540.0]),
         ..Default::default()
     };
     eframe::run_native(
-        "RemoteLink",
+        "x-sync",
         options,
         Box::new(move |cc| {
             apply_theme(&cc.egui_ctx);
@@ -230,7 +230,7 @@ impl App {
                 Ok(out) => {
                     let err = String::from_utf8_lossy(&out.stderr).trim().to_string();
                     let text = if err.is_empty() {
-                        "Command failed. Is RemoteLink installed with install.sh?".to_string()
+                        "Command failed. Is x-sync installed with install.sh?".to_string()
                     } else {
                         err
                     };
@@ -417,7 +417,7 @@ fn paint_qr(ui: &mut egui::Ui, qr: &QrCache, target: f32) {
 impl App {
     fn page_dashboard(&mut self, ui: &mut egui::Ui) {
         let ctx = ui.ctx().clone();
-        title(ui, "Dashboard", "State of the RemoteLink service on this computer");
+        title(ui, "Dashboard", "State of the x-sync service on this computer");
         let snap = self.snapshot.clone();
 
         card(ui, |ui| {
@@ -505,7 +505,7 @@ impl App {
     }
 
     fn page_pair(&mut self, ui: &mut egui::Ui) {
-        title(ui, "Pair a phone", "Scan the QR code with the RemoteLink Android app");
+        title(ui, "Pair a phone", "Scan the QR code with the x-sync Android app");
 
         let session = self.snapshot.pairing.clone();
         let json = session.as_ref().and_then(|s| {
@@ -637,7 +637,7 @@ impl App {
 
     fn page_settings(&mut self, ui: &mut egui::Ui) {
         let ctx = ui.ctx().clone();
-        title(ui, "Settings", "Stored in ~/.config/remotelink/config.toml");
+        title(ui, "Settings", "Stored in ~/.config/x-sync/config.toml");
         egui::ScrollArea::vertical().show(ui, |ui| {
             card(ui, |ui| {
                 heading(ui, "Computer");
@@ -728,7 +728,7 @@ impl eframe::App for App {
             .frame(egui::Frame::none().fill(side_fill()).inner_margin(14.0))
             .show(ctx, |ui| {
                 ui.add_space(4.0);
-                ui.label(RichText::new("RemoteLink").size(24.0).strong().color(col(WHITE)));
+                ui.label(RichText::new("x-sync").size(24.0).strong().color(col(WHITE)));
                 ui.label(RichText::new("Linux <-> Android").size(12.0).color(col(BEIGE)));
                 ui.add_space(16.0);
                 for (tab, label) in [

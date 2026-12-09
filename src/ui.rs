@@ -1,8 +1,8 @@
-//! Terminal styling based on the RemoteLink palette (true-color ANSI escapes).
+//! Terminal styling based on the x-sync palette (true-color ANSI escapes).
 
 use std::io::IsTerminal;
 
-/// RemoteLink palette (shared with the Android app).
+/// x-sync palette (shared with the Android app).
 pub const TEAL: (u8, u8, u8) = (11, 122, 105); // #0B7A69 - primary
 pub const RED: (u8, u8, u8) = (217, 28, 36); // #D91C24 - danger / accent
 pub const GREEN: (u8, u8, u8) = (74, 124, 44); // #4A7C2C - success
@@ -44,7 +44,7 @@ pub fn badge(text: &str, (r, g, b): (u8, u8, u8)) -> String {
 
 pub fn banner() {
     println!();
-    println!("{}  {}", badge("RemoteLink", TEAL), fg("Linux <-> Android", BEIGE));
+    println!("{}  {}", badge("x-sync", TEAL), fg("Linux <-> Android", BEIGE));
     println!();
 }
 

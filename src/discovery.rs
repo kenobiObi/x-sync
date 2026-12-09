@@ -15,7 +15,7 @@ impl Announcer {
         let daemon = ServiceDaemon::new().context("cannot start mDNS")?;
         // Instance names must be unique on the network: append a short id.
         let instance = format!("{} ({})", name, &server_id[..6.min(server_id.len())]);
-        let host = format!("{}-remotelink.local.", sanitize_host(name));
+        let host = format!("{}-xsync.local.", sanitize_host(name));
         let mut props = HashMap::new();
         props.insert("id".to_string(), server_id.to_string());
         props.insert("fp".to_string(), fingerprint.to_string());

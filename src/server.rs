@@ -56,7 +56,7 @@ impl State {
             return;
         }
         let _ = std::process::Command::new("notify-send")
-            .args(["--app-name=RemoteLink", "--icon=phone", title, body])
+            .args(["--app-name=x-sync", "--icon=phone", title, body])
             .stdout(std::process::Stdio::null())
             .stderr(std::process::Stdio::null())
             .spawn();
@@ -124,7 +124,7 @@ pub async fn run_daemon(paths: Paths) -> Result<()> {
 
     let listener = bind(config.port).await?;
     info!(
-        "RemoteLink listening on port {} as '{}' (fingerprint {})",
+        "x-sync listening on port {} as '{}' (fingerprint {})",
         config.port, config.device_name, identity.fingerprint
     );
 
@@ -323,7 +323,7 @@ async fn authenticate(
                         ws,
                         ServerMessage::error(
                             ErrorCode::PairingNotActive,
-                            "run 'remotelink pair' on the computer first",
+                            "run 'xsync pair' on the computer first",
                         ),
                     )
                     .await?;

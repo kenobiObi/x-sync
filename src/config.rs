@@ -10,9 +10,9 @@ use std::path::{Path, PathBuf};
 
 pub const DEFAULT_PORT: u16 = 47800;
 pub const PROTOCOL_VERSION: u32 = 1;
-pub const MDNS_SERVICE_TYPE: &str = "_remotelink._tcp.local.";
+pub const MDNS_SERVICE_TYPE: &str = "_xsync._tcp.local.";
 
-/// All directories used by RemoteLink.
+/// All directories used by x-sync.
 #[derive(Debug, Clone)]
 pub struct Paths {
     pub config_dir: PathBuf,
@@ -21,7 +21,7 @@ pub struct Paths {
 
 impl Paths {
     pub fn new() -> Result<Self> {
-        let dirs = directories::ProjectDirs::from("", "", "remotelink")
+        let dirs = directories::ProjectDirs::from("", "", "xsync")
             .context("cannot determine the home directory")?;
         let paths = Self {
             config_dir: dirs.config_dir().to_path_buf(),
@@ -77,7 +77,7 @@ pub fn write_private(path: &Path, contents: &[u8]) -> Result<()> {
     Ok(())
 }
 
-/// User configuration (~/.config/remotelink/config.toml).
+/// User configuration (~/.config/xsync/config.toml).
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Config {
@@ -163,7 +163,7 @@ impl Identity {
         let (cert_file, key_file) = (paths.cert_file(), paths.key_file());
         if !cert_file.exists() || !key_file.exists() {
             let certified = rcgen::generate_simple_self_signed(vec![
-                "remotelink".to_string(),
+                "xsync".to_string(),
                 hostname(),
             ])
             .context("cannot generate the TLS certificate")?;

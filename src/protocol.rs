@@ -6,7 +6,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Debug, Deserialize)]
 #[serde(tag = "type", rename_all = "snake_case")]
 pub enum ClientMessage {
-    /// First connection: pairing code displayed by `remotelink pair`.
+    /// First connection: pairing code displayed by `xsync pair`.
     Pair {
         code: String,
         device_id: String,

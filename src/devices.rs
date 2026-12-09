@@ -113,7 +113,7 @@ impl DeviceStore {
     }
 }
 
-/// A pairing session created by `remotelink pair` and consumed by the daemon.
+/// A pairing session created by `xsync pair` and consumed by the daemon.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct PairingSession {
     pub code: String,

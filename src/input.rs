@@ -2,7 +2,7 @@
 //!
 //! uinput works below the display server, so it behaves the same on X11 and Wayland
 //! (GNOME, KDE Plasma...). Access to /dev/uinput is granted to the logged-in user by the
-//! udev rule shipped in packaging/60-remotelink-uinput.rules.
+//! udev rule shipped in packaging/60-xsync-uinput.rules.
 
 use crate::protocol::{ButtonAction, MouseButton};
 use anyhow::{bail, Context, Result};
@@ -113,7 +113,7 @@ impl VirtualInput {
 
         let pointer = VirtualDeviceBuilder::new()
             .context("cannot open /dev/uinput (is the udev rule installed and the uinput module loaded?)")?
-            .name("RemoteLink Pointer")
+            .name("x-sync Pointer")
             .with_keys(&buttons)?
             .with_relative_axes(&axes)?
             .build()
@@ -124,7 +124,7 @@ impl VirtualInput {
             keys.insert(*key);
         }
         let keyboard = VirtualDeviceBuilder::new()?
-            .name("RemoteLink Keyboard")
+            .name("x-sync Keyboard")
             .with_keys(&keys)?
             .build()
             .context("cannot create the virtual keyboard")?;

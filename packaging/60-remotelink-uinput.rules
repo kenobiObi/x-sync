@@ -1,0 +1,3 @@
+# Gives the user of the active local session access to /dev/uinput so that RemoteLink
+# can create a virtual mouse and keyboard (works on X11 and Wayland).
+KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uinput"

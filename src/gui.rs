@@ -49,7 +49,7 @@ fn apply_theme(ctx: &egui::Context) {
     v.override_text_color = Some(col(WHITE));
     v.hyperlink_color = col(BEIGE);
     v.selection.bg_fill = col(TEAL);
-    v.selection.stroke = Stroke::new(1.0, col(WHITE));
+    v.selection.stroke = Stroke::new(1.0_f32, col(WHITE));
     let round = Rounding::same(8.0);
     for w in [
         &mut v.widgets.noninteractive,
@@ -60,7 +60,7 @@ fn apply_theme(ctx: &egui::Context) {
     ] {
         w.rounding = round;
     }
-    v.widgets.noninteractive.bg_stroke = Stroke::new(1.0, card_stroke());
+    v.widgets.noninteractive.bg_stroke = Stroke::new(1.0_f32, card_stroke());
     v.widgets.inactive.bg_fill = card_hover();
     v.widgets.inactive.weak_bg_fill = card_hover();
     v.widgets.hovered.bg_fill = mix(NIGHT, TEAL, 0.5);
@@ -311,7 +311,7 @@ fn card<R>(ui: &mut egui::Ui, add: impl FnOnce(&mut egui::Ui) -> R) -> R {
     let width = ui.available_width();
     egui::Frame::none()
         .fill(card_fill())
-        .stroke(Stroke::new(1.0, card_stroke()))
+        .stroke(Stroke::new(1.0_f32, card_stroke()))
         .rounding(12.0)
         .inner_margin(16.0)
         .show(ui, |ui| {

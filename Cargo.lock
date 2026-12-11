@@ -2516,38 +2516,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d902046e6a28a1e4c3cab97258a0ce11e994903f01c2d97a9447a0b3df85f4f6"
 
 [[package]]
-name = "xsync"
-version = "1.1.0"
-dependencies = [
- "anyhow",
- "arboard",
- "base64",
- "clap",
- "directories",
- "eframe",
- "evdev",
- "futures-util",
- "gethostname 0.5.0",
- "hex",
- "if-addrs",
- "libc",
- "mdns-sd",
- "qrcode",
- "rand",
- "rcgen",
- "rustls",
- "serde",
- "serde_json",
- "sha2",
- "tokio",
- "tokio-rustls",
- "tokio-tungstenite",
- "toml",
- "tracing",
- "tracing-subscriber",
-]
-
-[[package]]
 name = "renderdoc-sys"
 version = "1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4142,6 +4110,38 @@ name = "xml-rs"
 version = "0.8.29"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e450f9b2ed1dff33c94c12589a87338689467b9c4f5d8a5710bd09a847d2c8a7"
+
+[[package]]
+name = "xsync"
+version = "1.1.0"
+dependencies = [
+ "anyhow",
+ "arboard",
+ "base64",
+ "clap",
+ "directories",
+ "eframe",
+ "evdev",
+ "futures-util",
+ "gethostname 0.5.0",
+ "hex",
+ "if-addrs",
+ "libc",
+ "mdns-sd",
+ "qrcode",
+ "rand",
+ "rcgen",
+ "rustls",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tokio",
+ "tokio-rustls",
+ "tokio-tungstenite",
+ "toml",
+ "tracing",
+ "tracing-subscriber",
+]
 
 [[package]]
 name = "yasna"

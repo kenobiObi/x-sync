@@ -1,4 +1,4 @@
-# x-sync - Linux side
+# x-sync
 
 Control your Linux computer (Fedora, Debian, Ubuntu; GNOME / KDE; X11 / Wayland) from your
 Android phone: real-time clipboard sync, mouse/keyboard/media control, power control.

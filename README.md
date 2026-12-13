@@ -3,6 +3,11 @@
 Control your Linux computer (Fedora, Debian, Ubuntu; GNOME / KDE; X11 / Wayland) from your
 Android phone: real-time clipboard sync, mouse/keyboard/media control, power control.
 
+### Android
+
+[Download the apk (latest version)](https://github.com/kenobiObi/x-sync/releases/download/v1.0.0/xsync-v1.0.0.apk)
+
+
 ## Install
 
 ```bash
